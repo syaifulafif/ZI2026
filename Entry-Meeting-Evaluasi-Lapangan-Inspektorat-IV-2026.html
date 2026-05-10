@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="slides-format" content="viewport">
+    <title>Entry Meeting Evaluasi Lapangan Inspektorat IV 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --color-bg: #0a0a0a;
+            --color-bg-deep: #050505;
+            --color-surface: #1a1500;
+            --color-text: #f5e6c0;
+            --color-text-secondary: #d4b896;
+            --color-text-muted: #a0896e;
+            --color-accent-1: #C9A84C;
+            --color-accent-2: #E8D5A3;
+            --color-accent-3: #8B6914;
+            --color-glass-bg: rgba(201,168,76,0.06);
+            --color-glass-border: rgba(201,168,76,0.18);
+            --color-vignette: rgba(0,0,0,0.6);
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+    </style>
+    <style>
+        :root { --color-bg: #0a0a0a; --color-text: #f5e6c0; --glow-color-rgb: 201,168,76; }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { background: var(--color-bg); margin: 0; }
+        body { font-family: 'DM Sans', sans-serif; color: var(--color-text); overflow: hidden; height: 100vh; width: 100vw; }
+        .deck { width: 100vw; height: 100vh; position: relative; }
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--color-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transform: scale(0.95); transition: opacity 0.7s ease, transform 0.7s ease; pointer-events: none; overflow: hidden; }
+        .slide.active { opacity: 1; transform: scale(1); pointer-events: all; }
+        .slide > .content { position: relative; z-index: 2; width: 100%; max-width: 1200px; padding: clamp(1.5rem, 3vw, 3.5rem); }
+        .nav-controls { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; z-index: 100; background: rgba(201,168,76,0.08); backdrop-filter: blur(10px); padding: 8px 20px; border-radius: 40px; border: 1px solid rgba(201,168,76,0.2); }
+        .nav-btn { width: 36px; height: 36px; border: none; background: rgba(201,168,76,0.1); color: #C9A84C; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
+        .nav-btn:hover { background: rgba(201,168,76,0.25); }
+        .slide-dots { display: flex; gap: 6px; }
+        .slide-dots .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(201,168,76,0.2); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+        .slide-dots .dot.active { background: #C9A84C; transform: scale(1.3); }
+        .slide-counter { font-size: 0.75rem; color: #a0896e; min-width: 36px; text-align: center; }
+        .reveal { opacity: 0; transform: translateY(20px); }
+
+        @keyframes float-slow { 0% { transform: translate(0,0) scale(1); } 25% { transform: translate(60px,-50px) scale(1.12); } 50% { transform: translate(-40px,40px) scale(0.9); } 75% { transform: translate(50px,20px) scale(1.08); } 100% { transform: translate(0,0) scale(1); } }
+        @keyframes float-drift { 0% { transform: translate(0,0) scale(1) rotate(0deg); } 33% { transform: translate(-50px,-60px) scale(1.15) rotate(3deg); } 66% { transform: translate(40px,30px) scale(0.88) rotate(-2deg); } 100% { transform: translate(0,0) scale(1) rotate(0deg); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+
+        .gradient-mesh { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+        .blob { position: absolute; border-radius: 50%; filter: blur(80px); animation: float-slow 12s ease-in-out infinite; }
+        .blob:nth-child(2) { animation: float-drift 16s ease-in-out infinite; }
+        .blob:nth-child(3) { animation: float-slow 20s ease-in-out infinite reverse; }
+
+        .slide::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); background-repeat: repeat; background-size: 256px 256px; opacity: 0.04; mix-blend-mode: overlay; }
+        .slide::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at center, transparent 50%, var(--color-vignette) 100%); }
+
+        /* Gold border frame for content slides */
+        .gold-frame { border: 1px solid rgba(201,168,76,0.3); border-radius: 8px; background: rgba(0,0,0,0.4); }
+
+        /* Gold divider line */
+        .gold-divider { height: 2px; background: linear-gradient(90deg, transparent, #C9A84C, transparent); margin: 0.8rem 0; }
+
+        /* Gold header bar */
+        .gold-header { background: linear-gradient(90deg, #8B6914, #C9A84C, #E8D5A3, #C9A84C, #8B6914); padding: 0.6rem 1.5rem; text-align: center; font-weight: 700; font-size: clamp(0.75rem, 1.4vw, 1rem); letter-spacing: 0.06em; color: #0a0a0a; }
+
+        /* Tables */
+        .gold-table { width: 100%; border-collapse: collapse; font-size: clamp(0.65rem, 1.1vw, 0.85rem); }
+        .gold-table th { background: linear-gradient(135deg, #6b5210, #C9A84C); color: #0a0a0a; padding: 0.5rem 0.6rem; text-align: center; font-weight: 700; border: 1px solid rgba(201,168,76,0.4); }
+        .gold-table td { padding: 0.45rem 0.6rem; text-align: center; border: 1px solid rgba(201,168,76,0.2); color: #f5e6c0; }
+        .gold-table tr:nth-child(odd) td { background: rgba(201,168,76,0.04); }
+        .gold-table tr:nth-child(even) td { background: rgba(0,0,0,0.3); }
+        .gold-table .total-row td { background: linear-gradient(90deg, #8B6914, #C9A84C); color: #0a0a0a; font-weight: 700; }
+        .gold-table .highlight-row td { background: rgba(201,168,76,0.15); color: #C9A84C; font-weight: 700; }
+
+        /* Stat cards */
+        .stat-card { background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.25); border-radius: 10px; padding: 1.2rem; text-align: center; }
+        .stat-number { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; font-family: 'Playfair Display', serif; background: linear-gradient(135deg, #C9A84C, #E8D5A3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; }
+        .stat-label { font-size: clamp(0.6rem, 1vw, 0.75rem); color: #a0896e; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.3rem; }
+
+        /* Corner decorations */
+        .corner-tl, .corner-tr, .corner-bl, .corner-br { position: absolute; width: 40px; height: 40px; z-index: 3; }
+        .corner-tl { top: 12px; left: 12px; border-top: 2px solid #C9A84C; border-left: 2px solid #C9A84C; }
+        .corner-tr { top: 12px; right: 12px; border-top: 2px solid #C9A84C; border-right: 2px solid #C9A84C; }
+        .corner-bl { bottom: 40px; left: 12px; border-bottom: 2px solid #C9A84C; border-left: 2px solid #C9A84C; }
+        .corner-br { bottom: 40px; right: 12px; border-bottom: 2px solid #C9A84C; border-right: 2px solid #C9A84C; }
+
+        /* Logo area */
+        .logo-bar { display: flex; align-items: center; gap: 0.6rem; }
+        .logo-placeholder { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #C9A84C; background: linear-gradient(135deg, #1a1500, #3a2e00); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+
+        /* Title slide specific */
+        .title-slide-bg { background: radial-gradient(ellipse at 30% 50%, #1a1200 0%, #050505 60%, #0a0800 100%); }
+
+        /* Section slide */
+        .section-badge { display: inline-block; background: linear-gradient(135deg, #8B6914, #C9A84C); color: #0a0a0a; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; padding: 0.3rem 1rem; border-radius: 20px; text-transform: uppercase; margin-bottom: 0.8rem; }
+
+        /* Bullet items */
+        .bullet-item { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.7rem 1rem; border-left: 3px solid #C9A84C; background: rgba(201,168,76,0.04); border-radius: 0 6px 6px 0; margin-bottom: 0.5rem; }
+        .bullet-num { width: 24px; height: 24px; min-width: 24px; border-radius: 50%; background: linear-gradient(135deg, #8B6914, #C9A84C); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; color: #0a0a0a; }
+
+        /* Two column card */
+        .two-col-card { background: rgba(0,0,0,0.5); border: 1px solid rgba(201,168,76,0.25); border-radius: 8px; padding: 1.2rem; }
+        .two-col-card h3 { font-size: clamp(0.85rem, 1.3vw, 1rem); font-weight: 700; color: #C9A84C; margin-bottom: 0.5rem; letter-spacing: 0.05em; }
+        .two-col-card p { font-size: clamp(0.7rem, 1.1vw, 0.85rem); color: #d4b896; line-height: 1.6; }
+
+        /* Process flow */
+        .process-step { text-align: center; }
+        .process-icon { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, #8B6914, #C9A84C); display: flex; align-items: center; justify-content: center; margin: 0 auto 0.6rem; font-size: 1.6rem; border: 2px solid rgba(201,168,76,0.4); }
+        .process-arrow { color: #C9A84C; font-size: 1.5rem; display: flex; align-items: center; padding-bottom: 1rem; }
+
+        /* Catatan/Rekomendasi */
+        .finding-item { display: flex; gap: 0.8rem; margin-bottom: 0.6rem; align-items: flex-start; }
+        .finding-num { min-width: 22px; height: 22px; border-radius: 50%; background: #C9A84C; color: #0a0a0a; font-size: 0.65rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+        .finding-text { font-size: clamp(0.65rem, 1.05vw, 0.8rem); color: #d4b896; line-height: 1.5; }
+        .finding-text strong { color: #C9A84C; }
+
+        /* Pelaksanaan Tahap III items */
+        .tahap3-item { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.9rem 1.2rem; border: 1px solid rgba(201,168,76,0.2); border-left: 4px solid #C9A84C; border-radius: 0 8px 8px 0; background: rgba(201,168,76,0.04); margin-bottom: 0.6rem; }
+        .tahap3-icon { font-size: 1.3rem; min-width: 24px; }
+        .tahap3-label { font-size: clamp(0.8rem, 1.2vw, 0.95rem); font-weight: 600; color: #C9A84C; }
+        .tahap3-desc { font-size: clamp(0.65rem, 1vw, 0.78rem); color: #a0896e; margin-top: 0.15rem; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+        }
+    </style>
+</head>
+<body>
+<div class="mouse-spotlight" style="position:fixed;inset:0;z-index:99;pointer-events:none;"></div>
+
+<div class="deck">
+
+    <!-- ═══════════════════════════════════════════════════════
+         SLIDE 1 - COVER (judul mengikuti format Slide 2)
+         Entry Meeting Penilaian Tahap III Piloting ZI WBK/WBBM 2026
+         Pada MAN 1 Bandar Lampung, 11 Mei 2026
+    ═══════════════════════════════════════════════════════ -->
+    <div class="slide slide-1 title-slide-bg active" data-slide="1">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:600px;height:600px;top:-150px;right:-100px;background:#C9A84C;opacity:0.09;"></div>
+            <div class="blob" style="width:350px;height:350px;bottom:-80px;left:-60px;background:#8B6914;opacity:0.12;"></div>
+            <div class="blob" style="width:200px;height:200px;top:40%;left:10%;background:#E8D5A3;opacity:0.06;"></div>
+        </div>
+        <canvas class="particle-canvas" style="position:absolute;inset:0;z-index:1;"></canvas>
+        <div class="corner-tl"></div><div class="corner-tr"></div>
+        <div class="corner-bl"></div><div class="corner-br"></div>
+        <div class="content" style="text-align:center;">
+            <div class="reveal" style="display:flex;justify-content:center;gap:1rem;margin-bottom:1.5rem;">
+                <div class="logo-placeholder">🕌</div>
+                <div style="display:flex;flex-direction:column;justify-content:center;text-align:left;">
+                    <div style="font-size:0.6rem;letter-spacing:0.15em;color:#a0896e;text-transform:uppercase;">Inspektorat Jenderal</div>
+                    <div style="font-size:0.75rem;font-weight:600;color:#C9A84C;">Kementerian Agama RI</div>
+                </div>
+            </div>
+            <div class="reveal" style="font-size:clamp(0.7rem,1.2vw,0.9rem);letter-spacing:0.18em;text-transform:uppercase;color:#a0896e;margin-bottom:0.5rem;">Inspektorat IV</div>
+            <h1 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3.5vw,3rem);font-weight:900;background:linear-gradient(135deg,#C9A84C,#E8D5A3,#C9A84C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:0.4rem;">ENTRY MEETING</h1>
+            <h2 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(1.1rem,2.2vw,1.9rem);font-weight:700;color:#E8D5A3;margin-bottom:0.3rem;">PENILAIAN TAHAP III</h2>
+            <h2 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(1rem,2vw,1.7rem);font-weight:700;background:linear-gradient(135deg,#C9A84C,#E8D5A3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.3rem;">PILOTING ZI WBK / WBBM 2026</h2>
+            <div class="gold-divider reveal" style="max-width:500px;margin:0.8rem auto;"></div>
+            <p class="reveal" style="font-size:clamp(0.85rem,1.4vw,1.1rem);color:#d4b896;font-weight:500;margin-bottom:0.2rem;">Pada MAN 1 Bandar Lampung</p>
+            <p class="reveal" style="font-size:clamp(0.75rem,1.1vw,0.9rem);color:#a0896e;letter-spacing:0.06em;">Bandar Lampung, 11 Mei 2026</p>
+            <div class="reveal" style="display:flex;justify-content:center;gap:1.2rem;margin-top:1.5rem;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:0.4rem;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:20px;padding:0.4rem 1rem;">
+                    <span>📋</span><span style="font-size:0.7rem;color:#C9A84C;">Evaluasi Lapangan</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.4rem;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:20px;padding:0.4rem 1rem;">
+                    <span>🏆</span><span style="font-size:0.7rem;color:#C9A84C;">ZI WBK / WBBM</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.4rem;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:20px;padding:0.4rem 1rem;">
+                    <span>📅</span><span style="font-size:0.7rem;color:#C9A84C;">Mei 2026</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SLIDE 2 - PELAKSANAAN EVALUASI TAHAP I
+    ═══════════════════════════════════════════════════════ -->
+    <div class="slide slide-2" data-slide="2">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:400px;height:400px;top:-100px;right:-100px;background:#C9A84C;opacity:0.07;"></div>
+            <div class="blob" style="width:250px;height:250px;bottom:-60px;left:-40px;background:#8B6914;opacity:0.08;"></div>
+        </div>
+        <div class="corner-tl"></div><div class="corner-tr"></div>
+        <div class="corner-bl"></div><div class="corner-br"></div>
+        <div class="content">
+            <div class="reveal" style="margin-bottom:1rem;">
+                <div class="logo-bar" style="margin-bottom:0.8rem;">
+                    <div class="logo-placeholder" style="width:36px;height:36px;font-size:0.9rem;">🕌</div>
+                    <span style="font-size:0.65rem;color:#a0896e;letter-spacing:0.1em;text-transform:uppercase;">Inspektorat IV — Kementerian Agama RI</span>
+                </div>
+                <div class="gold-header">PELAKSANAAN EVALUASI TAHAP I</div>
+            </div>
+            <p class="reveal" style="font-size:clamp(0.8rem,1.3vw,1rem);color:#d4b896;margin-bottom:0.8rem;font-weight:500;">Meliputi persyaratan yang wajib dipenuhi oleh Satuan Kerja pengusul:</p>
+            <div class="reveal">
+                <div class="bullet-item">
+                    <div class="bullet-num">①</div>
+                    <div>Kematangan Pembangunan <strong style="color:#C9A84C;">Zona Integritas</strong> Satuan Kerja Minimal 1 Tahun.</div>
+                </div>
+            </div>
+            <div class="reveal">
+                <div class="bullet-item">
+                    <div class="bullet-num">②</div>
+                    <div>Nilai AKIP <strong style="color:#C9A84C;">Minimal B</strong> (Calon Satker WBK) / <strong style="color:#C9A84C;">BB</strong> (Calon Satker WBBM)</div>
+                </div>
+            </div>
+            <div class="reveal">
+                <div class="bullet-item">
+                    <div class="bullet-num">③</div>
+                    <div>Reviu <strong style="color:#C9A84C;">Capkin 2025</strong> (Rerata Minimal <strong style="color:#C9A84C;">100%</strong>)</div>
+                </div>
+            </div>
+            <div class="reveal">
+                <div class="bullet-item">
+                    <div class="bullet-num">④</div>
+                    <div>Saldo <strong style="color:#C9A84C;">TLHP 0%</strong> (Itjen, BPKP, BPK)</div>
+                </div>
+            </div>
+            <div class="reveal">
+                <div class="bullet-item">
+                    <div class="bullet-num">⑤</div>
+                    <div>Pengawasan Lainnya <strong style="color:#C9A84C;">0%</strong> (Dumas dan Inspektorat V)</div>
+                </div>
+            </div>
+            <div class="reveal">
+                <div class="bullet-item">
+                    <div class="bullet-num">⑥</div>
+                    <div>Kepatuhan <strong style="color:#C9A84C;">LHKAN</strong> (LHKPN dan SPT) telah <strong style="color:#C9A84C;">100%</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SLIDE 3 - CAPAIAN PENILAIAN LOLOS TAHAP I (tabel besar)
+    ═══════════════════════════════════════════════════════ -->
+    <div class="slide slide-3" data-slide="3">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:350px;height:350px;top:-80px;right:-80px;background:#C9A84C;opacity:0.07;"></div>
+            <div class="blob" style="width:200px;height:200px;bottom:-50px;left:-30px;background:#8B6914;opacity:0.08;"></div>
+        </div>
+        <div class="corner-tl"></div><div class="corner-tr"></div>
+        <div class="corner-bl"></div><div class="corner-br"></div>
+        <div class="content">
+            <div class="reveal" style="margin-bottom:0.8rem;">
+                <div class="logo-bar" style="margin-bottom:0.6rem;">
+                    <div class="logo-placeholder" style="width:32px;height:32px;font-size:0.85rem;">🕌</div>
+                    <span style="font-size:0.6rem;color:#a0896e;letter-spacing:0.1em;text-transform:uppercase;">Inspektorat IV — Kementerian Agama RI</span>
+                </div>
+                <div class="gold-header">CAPAIAN PENILAIAN LOLOS TAHAP I DAN MENUJU TAHAP II</div>
+            </div>
+            <div class="reveal" style="overflow-x:auto;">
+                <table class="gold-table">
+                    <thead>
+                        <tr>
+                            <th rowspan="3">No</th>
+                            <th rowspan="3">Inspektorat</th>
+                            <th colspan="2">Menuju ZI WBK</th>
+                            <th colspan="2">ZI WBK**</th>
+                            <th rowspan="3">Jumlah Satker yang Diusulkan</th>
+                            <th rowspan="3">Jumlah Satker yang Lolos</th>
+                            <th rowspan="3">Jumlah Satker Sanggah</th>
+                            <th rowspan="3">Sanggah Diterima</th>
+                            <th rowspan="3">Jumlah Lolos Tahap I menuju Tahap II</th>
+                        </tr>
+                        <tr>
+                            <th>Usulan</th>
+                            <th>Lolos</th>
+                            <th>Menuju WBBM</th>
+                            <th>Lolos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td style="text-align:left;padding-left:0.8rem;">Inspektorat IV</td>
+                            <td>23</td>
+                            <td>12</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td style="color:#C9A84C;font-weight:700;">25</td>
+                            <td>14</td>
+                            <td>3</td>
+                            <td>2</td>
+                            <td style="color:#C9A84C;font-weight:700;">16</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td colspan="2">Jumlah</td>
+                            <td>23</td>
+                            <td>12</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>25</td>
+                            <td>14</td>
+                            <td>3</td>
+                            <td>2</td>
+                            <td>16</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SLIDE 4 - HASIL EVALUASI TAHAP I (diganti konten Slide 5)
+         Konten: tabel Capaian Penilaian Lolos Tahap I (versi ringkas + stat cards)
+    ═══════════════════════════════════════════════════════ -->
+    <div class="slide slide-4" data-slide="4">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:400px;height:400px;top:-100px;right:-80px;background:#C9A84C;opacity:0.07;"></div>
+            <div class="blob" style="width:280px;height:280px;bottom:-70px;left:-50px;background:#8B6914;opacity:0.09;"></div>
+        </div>
+        <div class="corner-tl"></div><div class="corner-tr"></div>
+        <div class="corner-bl"></div><div class="corner-br"></div>
+        <div class="content">
+            <div class="reveal" style="margin-bottom:0.8rem;">
+                <div class="logo-bar" style="margin-bottom:0.6rem;">
+                    <div class="logo-placeholder" style="width:32px;height:32px;font-size:0.85rem;">🕌</div>
+                    <span style="font-size:0.6rem;color:#a0896e;letter-spacing:0.1em;text-transform:uppercase;">Inspektorat IV — Kementerian Agama RI</span>
+                </div>
+                <div class="gold-header">HASIL EVALUASI TAHAP I — SATKER PILOTING PROJEK MENUJU WBK MITRA INSPEKTORAT IV</div>
+            </div>
+            <div class="reveal" style="display:grid;grid-template-columns:repeat(5,1fr);gap:0.8rem;margin-bottom:1rem;">
+                <div class="stat-card">
+                    <div class="stat-number">23</div>
+                    <div class="stat-label">Satker Diusulkan</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">14</div>
+                    <div class="stat-label">Satker Memenuhi Syarat (MS)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Satker Sanggah</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Sanggah Diterima</div>
+                </div>
+                <div class="stat-card" style="border-color:rgba(201,168,76,0.5);background:rgba(201,168,76,0.1);">
+                    <div class="stat-number">16</div>
+                    <div class="stat-label" style="color:#C9A84C;">Satker MS Menuju Tahap II</div>
+                </div>
+            </div>
+            <div class="reveal">
+                <table class="gold-table">
+                    <thead>
+                        <tr>
+                            <th>Jumlah Satker Diusulkan</th>
+                            <th>Jumlah Satker Memenuhi Syarat (MS)</th>
+                            <th>Jumlah Satker Sanggah</th>
+                            <th>Jumlah Satker Sanggah Diterima</th>
+                            <th>Jumlah Satker MS Menuju Tahap II</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-size:1.1em;font-weight:700;color:#E8D5A3;">23</td>
+                            <td style="font-size:1.1em;font-weight:700;color:#E8D5A3;">14</td>
+                            <td style="font-size:1.1em;font-weight:700;color:#E8D5A3;">3</td>
+                            <td style="font-size:1.1em;font-weight:700;color:#E8D5A3;">2</td>
+                            <td style="font-size:1.1em;font-weight:700;color:#C9A84C;">16</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SLIDE 5 - REKAP PER PROVINSI MITRA SATKER IT IV (TAHAP I)
+    ═══════════════════════════════════════════════════════ -->
+    <div class="slide slide-5" data-slide="5">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:350px;height:350px;top:-80px;right:-80px;background:#C9A84C;opacity:0.07;"></div>
+            <div class="blob" style="width:200px;height:200px;bottom:-50px;left:-30px;background:#8B6914;opacity:0.08;"></div>
+        </div>
+        <div class="corner-tl"></div><div class="corner-tr"></div>
+        <div class="corner-bl"></div><div class="corner-br"></div>
+        <div class="content">
+            <div class="reveal" style="margin-bottom:0.8rem;">
+                <div class="logo-bar" style="margin-bottom:0.6rem;">
+                    <div class="logo-placeholder" style="width:32px;height:32px;font-size:0.85rem;">🕌</div>
+                    <span style="font-size:0.6rem;color:#a0896e;letter-spacing:0.1em;text-transform:uppercase;">Inspektorat IV — Kementerian Agama RI</span>
+                </div>
+                <div class="gold-header">REKAP SATKER MS MENUJU TAHAP II — SATKER MITRA INSPEKTORAT IV (PER PROVINSI)</div>
+            </div>
+            <div class="reveal">
+                <table class="gold-table">
+                    <thead>
+                        <tr>
+                            <th style="width:8%;">No</th>
+                            <th style="width:35%;">Provinsi</th>
+                            <th>Satuan Kerja Yg Diusulkan</th>
+                            <th>Memenuhi Syarat (MS)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td style="text-align:left;padding-left:1rem;">Riau</td><td>2</td><td>1</td></tr>
+                        <tr><td>2</td><td style="text-align:left;padding-left:1rem;">Sumatera Barat</td><td>4</td><td>2</td></tr>
+                        <tr><td>3</td><td style="text-align:left;padding-left:1rem;">Lampung</td><td>2</td><td>1</td></tr>
+                        <tr class="highlight-row"><td>4</td><td style="text-align:left;padding-left:1rem;">Banten (WBK)</td><td>1</td><td>1</td></tr>
+                        <tr class="highlight-row"><td>5</td><td style="text-align:left;padding-left:1rem;">DKI (WBK)</td><td>1</td><td>1</td></tr>
+                        <tr><td>6</td><td style="text-align:left;padding-left:1rem;">Kalimantan Utara</td><td>1</td><td>1</td></tr>
+                        <tr><td>7</td><td style="text-align:left;padding-left:1rem;">Sulawesi Selatan</td><td>9</td><td>7</td></tr>
+                        <tr><td>8</td><td style="text-align:left;padding-left:1rem;">Gorontalo</td><td>5</td><td>2</td></tr>
+                        <tr class="total-row"><td colspan="2">Jumlah</td><td>25</td><td>16</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SLIDE 6 - PELAKSANAAN EVALUASI TAHAP II (diganti konten Slide 7)
+         Konten: Proses Evaluasi Tahap II 2026
+    ═══════════════════════════════════════════════════════ -->
+    <div class="slide slide-6" data-slide="6">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:450px;height:450px;top:-100px;right:-80px;background:#C9A84C;opacity:0.08;"></div>
+            <div class="blob" style="width:280px;height:280px;bottom:-70px;left:-50px;background:#8B6914;opacity:0.09;"></div>
+            <div class="blob" style="width:150px;height:150px;top:50%;left:20%;background:#E8D5A3;opacity:0.05;"></div>
+        </div>
+        <div class="corner-tl"></div><div class="corner-tr"></div>
+        <div class="corner-bl"></div><div class="corner-br"></div>
+        <div class="content">
+            <div class="reveal" style="margin-bottom:0.8rem;">
+                <div class="logo-bar" style="margin-bottom:0.6rem;">
+                    <div class="logo-placeholder" style="width:32px;height:32px;font-size:0.85rem;">🕌</div>
+                    <span style="font-size:0.6rem;color:#a0896e;letter-spacing:0.1em;text-transform:uppercase;">Inspektorat IV — Kementerian Agama RI</span>
+                </div>
+                <div class="gold-header">PELAKSANAAN EVALUASI TAHAP II 2026</div>
+            </div>
+            <div class="reveal" style="text-align:center;margin-bottom:1rem;">
+                <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);border-radius:20px;padding:0.4rem 1.2rem;">
+                    <span style="font-size:0.85rem;">📅</span>
+                    <span style="font-size:clamp(0.7rem,1.1vw,0.85rem);color:#E8D5A3;">Waktu pelaksanaan antara 29 April s.d. 6 Mei 2026</span>
+                </div>
+            </div>
+            <div class="reveal" style="display:flex;align-items:flex-start;justify-content:center;gap:0.5rem;margin-bottom:1rem;">
+                <div class="process-step" style="flex:1;max-width:220px;">
+                    <div class="process-icon">📊</div>
+                    <div style="font-size:clamp(0.8rem,1.2vw,0.95rem);font-weight:700;color:#C9A84C;margin-bottom:0.3rem;">Evaluasi Desk LKE ZI</div>
+                    <div style="font-size:clamp(0.65rem,1vw,0.78rem);color:#a0896e;line-height:1.4;">Penilaian Lembar Kerja Evaluasi Satuan Kerja</div>
+                </div>
+                <div class="process-arrow">▶</div>
+                <div class="process-step" style="flex:1;max-width:220px;">
+                    <div class="process-icon">✅</div>
+                    <div style="font-size:clamp(0.8rem,1.2vw,0.95rem);font-weight:700;color:#C9A84C;margin-bottom:0.3rem;">Validasi Hasil Survei</div>
+                    <div style="font-size:clamp(0.65rem,1vw,0.78rem);color:#a0896e;line-height:1.4;">Analisis IPKP dan IPAK hasil survei</div>
+                </div>
+                <div class="process-arrow">▶</div>
+                <div class="process-step" style="flex:1;max-width:220px;">
+                    <div class="process-icon">🎙️</div>
+                    <div style="font-size:clamp(0.8rem,1.2vw,0.95rem);font-weight:700;color:#C9A84C;margin-bottom:0.3rem;">Wawancara Virtual</div>
+                    <div style="font-size:clamp(0.65rem,1vw,0.78rem);color:#a0896e;line-height:1.4;">Pendalaman langsung dengan unit kerja pengusul</div>
+                </div>
+            </div>
+            <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-top:0.5rem;">
+                <div class="two-col-card">
+                    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">
+                        <span style="font-size:1.2rem;">🔑</span>
+                        <h3>DESK EVALUATION</h3>
+                    </div>
+                    <p>Terdapat beberapa metode penilaian yang digunakan oleh TPI dalam tahapan desk evaluation, disesuaikan dengan tahapan yang dilaksanakan oleh TPN.</p>
+                </div>
+                <div class="two-col-card">
+                    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">
+                        <span style="font-size:1.2rem;">🎙️</span>
+                        <h3>DEPTH INTERVIEW (WAWANCARA)</h3>
+                    </div>
+                    <p>Pendalaman secara langsung terhadap unit kerja pengusul untuk verifikasi dan klarifikasi dokumen LKE ZI.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SLIDE 7 - ANALISIS DOKUMEN & SUMBER LAINNYA
+    ═══════════════════════════════════════════════════════ -->
+    <div class="slide slide-7" data-slide="7">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:400px;height:400px;top:-100px;right:-80px;background:#C9A84C;opacity:0.08;"></div>
+            <div class="blob" style="width:250px;height:250px;bottom:-60px;left:-40px;background:#8B6914;opacity:0.09;"></div>
+        </div>
+        <div class="corner-tl"></div><div class="corner-tr"></div>
+        <div class="corner-bl"></div><div class="corner-br"></div>
+        <div class="content">
+            <div class="reveal" style="margin-bottom:1rem;">
+                <div class="logo-bar" style="margin-bottom:0.6rem;">
+                    <div class="logo-placeholder" style="width:32px;height:32px;font-size:0.85rem;">🕌</div>
+                    <span style="font-size:0.6rem;color:#a0896e;letter-spacing:0.1em;text-transform:uppercase;">Inspektorat IV — Kementerian Agama RI</span>
+                </div>
+                <div class="gold-header">METODE EVALUASI DESK — SUMBER DATA PENILAIAN</div>
+            </div>
+            <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;">
+                <div class="two-col-card" style="padding:1.5rem;">
+                    <div style="font-size:2.5rem;margin-bottom:0.8rem;text-align:center;">⚖️</div>
+                    <h3 style="font-size:clamp(0.9rem,1.5vw,1.1rem);text-align:center;margin-bottom:0.8rem;">• ANALISIS DOKUMEN</h3>
+                    <p style="font-size:clamp(0.7rem,1.1vw,0.85rem);line-height:1.7;">Pengujian terhadap relevansi dan kecukupan jawaban pada LKE beserta data dukungnya yang disampaikan oleh unit kerja pengusul.</p>
+                </div>
+                <div class="two-col-card" style="padding:1.5rem;">
+                    <div style="font-size:2.5rem;margin-bottom:0.8rem;text-align:center;">📰</div>
+                    <h3 style="font-size:clamp(0.9rem,1.5vw,1.1rem);text-align:center;margin-bottom:0.8rem;">• SUMBER LAINNYA</h3>
+                    <p style="font-size:clamp(0.7rem,1.1vw,0.85rem);line-height:1.7;">Penelitian dan konfirmasi data dari sumber lainnya seperti media sosial, berita terkini, maupun pengaduan ke menpan terhadap unit kerja pengusul.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SLIDE 8 - HASIL EVALUASI TAHAP II (stat + tabel)
+    ═══════════════════════════════════════════════════════ -->
+    <div class="slide slide-8" data-slide="8">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:400px;height:400px;top:-100px;right:-80px;background:#C9A84C;opacity:0.07;"></div>
+            <div class="blob" style="width:250px;height:250px;bottom:-60px;left:-40px;background:#8B6914;opacity:0.08;"></div>
+        </div>
+        <div class="corner-tl"></div><div class="corner-tr"></div>
+        <div class="corner-bl"></div><div class="corner-br"></div>
+        <div class="content">
+            <div class="reveal" style="margin-bottom:0.8rem;">
+                <div class="logo-bar" style="margin-bottom:0.6rem;">
+                    <div class="logo-placeholder" style="width:32px;height:32px;font-size:0.85rem;">🕌</div>
+                    <span style="font-size:0.6rem;color:#a0896e;letter-spacing:0.1em;text-transform:uppercase;">Inspektorat IV — Kementerian Agama RI</span>
+                </div>
+                <div class="gold-header">HASIL EVALUASI TAHAP II — SATKER PILOTING PROJEK MENUJU WBK MITRA INSPEKTORAT IV</div>
+            </div>
+            <div class="reveal" style="margin-bottom:0.8rem;">
+                <div style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.25);border-radius:6px;padding:0.5rem 1rem;display:inline-block;font-size:clamp(0.75rem,1.1vw,0.85rem);font-weight:700;color:#C9A84C;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem;">DESK EVALUASI LKE &amp; HASIL SURVEI</div>
+                <table class="gold-table" style="margin-bottom:0.8rem;">
+                    <thead>
+                        <tr>
+                            <th>Jumlah Satker Diusulkan</th>
+                            <th>Jumlah Satker Memenuhi Syarat (MS) Menuju Tahap II (Wawancara)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-size:1.4em;font-weight:700;color:#E8D5A3;">16</td>
+                            <td style="font-size:1.4em;font-weight:700;color:#C9A84C;">11</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="reveal">
+                <div style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.25);border-radius:6px;padding:0.5rem 1rem;display:inline-block;font-size:clamp(0.75rem,1.1vw,0.85rem);font-weight:700;color:#C9A84C;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem;">WAWANCARA</div>
+                <table class="gold-table">
+                    <thead>
+                        <tr>
+                            <th>Jumlah Satker Diusulkan</th>
+                            <th>Jumlah Satker Memenuhi Syarat (MS) Menuju Tahap II (Wawancara)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-size:1.4em;font-weight:700;color:#E8D5A3;">11</td>
+                            <td style="font-size:1.4em;font-weight:700;color:#C9A84C;">8</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SLIDE 9 - REKAP PER PROVINSI TAHAP II (sama seperti slide 5 tapi Tahap II→III)
+    ═══════════════════════════════════════════════════════ -->
+    <div class="slide slide-9" data-slide="9">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:350px;height:350px;top:-80px;right:-80px;background:#C9A84C;opacity:0.07;"></div>
+            <div class="blob" style="width:200px;height:200px;bottom:-50px;left:-30px;background:#8B6914;opacity:0.08;"></div>
+        </div>
+        <div class="corner-tl"></div><div class="corner-tr"></div>
+        <div class="corner-bl"></div><div class="corner-br"></div>
+        <div class="content">
+            <div class="reveal" style="margin-bottom:0.8rem;">
+                <div class="logo-bar" style="margin-bottom:0.6rem;">
+                    <div class="logo-placeholder" style="width:32px;height:32px;font-size:0.85rem;">🕌</div>
+                    <span style="font-size:0.6rem;color:#a0896e;letter-spacing:0.1em;text-transform:uppercase;">Inspektorat IV — Kementerian Agama RI</span>
+                </div>
+                <div class="gold-header">REKAP PERPROVINSI MITRA SATKER IT. IV</div>
+            </div>
+            <div class="reveal">
+                <table class="gold-table">
+                    <thead>
+                        <tr>
+                            <th style="width:8%;">No</th>
+                            <th style="width:35%;">Provinsi</th>
+                            <th>Satuan Kerja Yg Diusulkan</th>
+                            <th>MS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td style="text-align:left;padding-left:1rem;">Riau</td><td>2</td><td>1</td></tr>
+                        <tr><td>2</td><td style="text-align:left;padding-left:1rem;">Sumatera Barat</td><td>4</td><td>2</td></tr>
+                        <tr><td>3</td><td style="text-align:left;padding-left:1rem;">Lampung</td><td>2</td><td>1</td></tr>
+                        <tr class="highlight-row"><td>4</td><td style="text-align:left;padding-left:1rem;">Banten (WBK)</td><td>1</td><td>1</td></tr>
+                        <tr class="highlight-row"><td>5</td><td style="text-align:left;padding-left:1rem;">DKI (WBK)</td><td>1</td><td>1</td></tr>
+                        <tr><td>6</td><td style="text-align:left;padding-left:1rem;">Kalimantan Utara</td><td>1</td><td>1</td></tr>
+                        <tr><td>7</td><td style="text-align:left;padding-left:1rem;">Sulawesi Selatan</td><td>9</td><td>7</td></tr>
+                        <tr><td>8</td><td style="text-align:left;padding-left:1rem;">Gorontalo</td><td>5</td><td>2</td></tr>
+                        <tr class="total-row"><td colspan="2">Jumlah</td><td>25</td><td>16</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SLIDE 10 - TEMUAN UMUM (WBK & WBBM)
+    ═══════════════════════════════════════════════════════ -->
+    <div class="slide slide-10" data-slide="10">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:400px;height:400px;top:-100px;right:-80px;background:#C9A84C;opacity:0.08;"></div>
+            <div class="blob" style="width:250px;height:250px;bottom:-60px;left:-40px;background:#8B6914;opacity:0.09;"></div>
+        </div>
+        <div class="corner-tl"></div><div class="corner-tr"></div>
+        <div class="corner-bl"></div><div class="corner-br"></div>
+        <div class="content">
+            <div class="reveal" style="margin-bottom:0.7rem;">
+                <div class="logo-bar" style="margin-bottom:0.6rem;">
+                    <div class="logo-placeholder" style="width:32px;height:32px;font-size:0.85rem;">🕌</div>
+                    <span style="font-size:0.6rem;color:#a0896e;letter-spacing:0.1em;text-transform:uppercase;">Inspektorat IV — Kementerian Agama RI</span>
+                </div>
+                <div class="gold-header">TEMUAN UMUM DARI MENPAN — KEGAGALAN UNIT KERJA DESK EVALUATION</div>
+            </div>
+            <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;">
+                <div class="two-col-card">
+                    <h3 style="font-size:clamp(0.8rem,1.2vw,0.95rem);border-bottom:1px solid rgba(201,168,76,0.3);padding-bottom:0.4rem;margin-bottom:0.6rem;">🛡️ WBK (WILAYAH BEBAS KORUPSI)</h3>
+                    <div class="finding-item"><div class="finding-num">1</div><div class="finding-text"><strong>Komitmen pimpinan rendah</strong> — Pemahaman dan komitmen pimpinan dalam Pembangunan ZI masih rendah</div></div>
+                    <div class="finding-item"><div class="finding-num">2</div><div class="finding-text"><strong>Kinerja belum menjadi dasar</strong> — Unit kerja belum mampu mengkaitkan 6 area perubahan dengan kinerja dan resiko yang dimiliki</div></div>
+                    <div class="finding-item"><div class="finding-num">3</div><div class="finding-text"><strong>Inovasi belum sesuai ekspektasi</strong> <em>stakeholder</em> — Inovasi dibuat sebatas untuk pemenuhan, belum berangkat dari isu yang diselesaikan</div></div>
+                    <div class="finding-item"><div class="finding-num">4</div><div class="finding-text"><strong>Lingkungan pengendalian belum optimal</strong> — Belum mampu meminimalisir resiko terkait integritas, kinerja, maupun pelayanan</div></div>
+                </div>
+                <div class="two-col-card">
+                    <h3 style="font-size:clamp(0.8rem,1.2vw,0.95rem);border-bottom:1px solid rgba(201,168,76,0.3);padding-bottom:0.4rem;margin-bottom:0.6rem;">💡 WBBM (WILAYAH BEBAS DAN BERSIH MELAYANI)</h3>
+                    <div class="finding-item"><div class="finding-num">1</div><div class="finding-text"><strong>Continuous Improvement masih rendah</strong> — Unit kerja belum menunjukan perbaikan keberlanjutan dari inovasi pada saat WBK, serta delta perubahan dari WBK ke WBBM</div></div>
+                    <div class="finding-item"><div class="finding-num">2</div><div class="finding-text"><strong>Belum sepenuhnya menjalankan fungsi unit percontohan</strong> — Unit kerja pengusul WBBM belum menjadi influence bagi unit kerja lain untuk membangun ZI</div></div>
+                    <div class="finding-item"><div class="finding-num">3</div><div class="finding-text"><strong>Belum mengungkit kinerja</strong> — Upaya/strategi yang dilakukan belum dapat meningkatkan capaian kinerja</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SLIDE 11 - HASIL EVALUASI TPN MAN 1 BANDAR LAMPUNG
+         (disesuaikan dark theme konsisten)
+    ═══════════════════════════════════════════════════════ -->
+    <div class="slide slide-11" data-slide="11">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:450px;height:450px;top:-100px;right:-80px;background:#C9A84C;opacity:0.09;"></div>
+            <div class="blob" style="width:300px;height:300px;bottom:-80px;left:-60px;background:#8B6914;opacity:0.1;"></div>
+            <div class="blob" style="width:180px;height:180px;top:30%;left:15%;background:#E8D5A3;opacity:0.05;"></div>
+        </div>
+        <canvas class="particle-canvas-ambient" style="position:absolute;inset:0;z-index:1;"></canvas>
+        <div class="corner-tl"></div><div class="corner-tr"></div>
+        <div class="corner-bl"></div><div class="corner-br"></div>
+        <div class="content">
+            <div class="reveal" style="margin-bottom:0.8rem;">
+                <div class="logo-bar" style="margin-bottom:0.6rem;">
+                    <div class="logo-placeholder" style="width:32px;height:32px;font-size:0.85rem;">🕌</div>
+                    <span style="font-size:0.6rem;color:#a0896e;letter-spacing:0.1em;text-transform:uppercase;">Inspektorat IV — Kementerian Agama RI</span>
+                </div>
+                <div class="gold-header">HASIL EVALUASI TPN — PEMBANGUNAN ZI WBK PADA MAN 1 BANDAR LAMPUNG TAHUN 2025</div>
+            </div>
+            <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                <div class="two-col-card">
+                    <h3 style="font-size:clamp(0.85rem,1.3vw,1rem);margin-bottom:0.7rem;border-bottom:1px solid rgba(201,168,76,0.3);padding-bottom:0.4rem;">📝 CATATAN</h3>
+                    <div class="finding-item"><div class="finding-num">1</div><div class="finding-text"><strong>Rencana Kerja ZI</strong> – Belum berangkat dari isu strategis yang ada di unit organisasi.</div></div>
+                    <div class="finding-item"><div class="finding-num">2</div><div class="finding-text"><strong>Kualitas IKU</strong> – IKU pada perencanaan kinerja belum <strong>SMART</strong> dan belum sesuai levelnya.</div></div>
+                    <div class="finding-item"><div class="finding-num">3</div><div class="finding-text"><strong>Laporan Kinerja</strong> – Tidak menyampaikan perbandingan data kinerja tahun ini dengan tahun sebelumnya dan target jangka menengah.</div></div>
+                    <div class="finding-item"><div class="finding-num">4</div><div class="finding-text"><strong>Peta Risiko</strong> – Belum memuat risiko terkait integritas dan pelayanan.</div></div>
+                    <div class="finding-item"><div class="finding-num">5</div><div class="finding-text"><strong>SOP Pengaduan</strong> – Belum memiliki SOP penanganan pengaduan masyarakat di internal unit.</div></div>
+                    <div class="finding-item"><div class="finding-num">6</div><div class="finding-text"><strong>Inovasi</strong> – Belum berangkat dari isu strategis atau kebutuhan <em>stakeholder</em>.</div></div>
+                </div>
+                <div class="two-col-card">
+                    <h3 style="font-size:clamp(0.85rem,1.3vw,1rem);margin-bottom:0.7rem;border-bottom:1px solid rgba(201,168,76,0.3);padding-bottom:0.4rem;">✅ REKOMENDASI</h3>
+                    <div class="finding-item"><div class="finding-num">1</div><div class="finding-text"><strong>Rencana Kerja ZI</strong> – Agar disusun berbasis isu strategis yang ada di unit organisasi.</div></div>
+                    <div class="finding-item"><div class="finding-num">2</div><div class="finding-text"><strong>Kualitas IKU</strong> – Perbaiki agar memenuhi kriteria <strong>SMART</strong> (Specific, Measurable, Achievable, Relevant, Time Bound) dan sesuai levelnya.</div></div>
+                    <div class="finding-item"><div class="finding-num">3</div><div class="finding-text"><strong>Laporan Kinerja</strong> – Lengkapi dengan perbandingan data kinerja tahun ini dengan tahun-tahun sebelumnya dan target jangka menengah.</div></div>
+                    <div class="finding-item"><div class="finding-num">4</div><div class="finding-text"><strong>Peta Risiko</strong> – Tambahkan risiko terkait integritas dan pelayanan, tidak hanya risiko kinerja.</div></div>
+                    <div class="finding-item"><div class="finding-num">5</div><div class="finding-text"><strong>SOP Pengaduan</strong> – Segera susun SOP penanganan pengaduan masyarakat secara internal.</div></div>
+                    <div class="finding-item"><div class="finding-num">6</div><div class="finding-text"><strong>Inovasi</strong> – Kembangkan inovasi berbasis isu strategis nyata dan kebutuhan <em>stakeholder</em>.</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SLIDE 12 - REKAP SATKER MS MENUJU TAHAP III (diganti konten Slide 13)
+    ═══════════════════════════════════════════════════════ -->
+    <div class="slide slide-12" data-slide="12">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:350px;height:350px;top:-80px;right:-80px;background:#C9A84C;opacity:0.07;"></div>
+            <div class="blob" style="width:200px;height:200px;bottom:-50px;left:-30px;background:#8B6914;opacity:0.08;"></div>
+        </div>
+        <div class="corner-tl"></div><div class="corner-tr"></div>
+        <div class="corner-bl"></div><div class="corner-br"></div>
+        <div class="content">
+            <div class="reveal" style="margin-bottom:0.8rem;">
+                <div class="logo-bar" style="margin-bottom:0.6rem;">
+                    <div class="logo-placeholder" style="width:32px;height:32px;font-size:0.85rem;">🕌</div>
+                    <span style="font-size:0.6rem;color:#a0896e;letter-spacing:0.1em;text-transform:uppercase;">Inspektorat IV — Kementerian Agama RI</span>
+                </div>
+                <div class="gold-header">REKAP SATKER MS MENUJU TAHAP III — SATKER MITRA INSPEKTORAT IV (PER PROVINSI)</div>
+            </div>
+            <div class="reveal">
+                <table class="gold-table">
+                    <thead>
+                        <tr>
+                            <th style="width:8%;">No</th>
+                            <th style="width:35%;">Provinsi</th>
+                            <th>Satker Diusulkan</th>
+                            <th>Memenuhi Syarat (MS) Menuju Tahap III</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td style="text-align:left;padding-left:1rem;">Riau</td><td>1</td><td style="color:#c0392b;font-weight:700;">0</td></tr>
+                        <tr><td>2</td><td style="text-align:left;padding-left:1rem;">Sumatera Barat</td><td>2</td><td>1</td></tr>
+                        <tr><td>3</td><td style="text-align:left;padding-left:1rem;">Lampung</td><td>1</td><td style="color:#C9A84C;font-weight:700;">1</td></tr>
+                        <tr class="highlight-row"><td>4</td><td style="text-align:left;padding-left:1rem;">Banten (WBK)</td><td>1</td><td>1</td></tr>
+                        <tr class="highlight-row"><td>5</td><td style="text-align:left;padding-left:1rem;">DKI (WBK)</td><td>1</td><td>1</td></tr>
+                        <tr><td>6</td><td style="text-align:left;padding-left:1rem;">Kalimantan Utara</td><td>1</td><td>1</td></tr>
+                        <tr><td>7</td><td style="text-align:left;padding-left:1rem;">Sulawesi Selatan</td><td>7</td><td>3</td></tr>
+                        <tr><td>8</td><td style="text-align:left;padding-left:1rem;">Gorontalo</td><td>2</td><td>2</td></tr>
+                        <tr class="total-row"><td colspan="2">Jumlah</td><td>16</td><td>10</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SLIDE 13 - PELAKSANAAN EVALUASI TAHAP III
+         (diselaraskan dengan tema dark gold)
+    ═══════════════════════════════════════════════════════ -->
+    <div class="slide slide-13" data-slide="13">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:450px;height:450px;top:-120px;right:-100px;background:#C9A84C;opacity:0.1;"></div>
+            <div class="blob" style="width:300px;height:300px;bottom:-80px;left:-60px;background:#8B6914;opacity:0.12;"></div>
+            <div class="blob" style="width:200px;height:200px;top:30%;left:10%;background:#E8D5A3;opacity:0.06;"></div>
+        </div>
+        <div class="corner-tl"></div><div class="corner-tr"></div>
+        <div class="corner-bl"></div><div class="corner-br"></div>
+        <div class="content">
+            <div class="reveal" style="margin-bottom:1rem;">
+                <div class="logo-bar" style="margin-bottom:0.6rem;">
+                    <div class="logo-placeholder" style="width:32px;height:32px;font-size:0.85rem;">🕌</div>
+                    <span style="font-size:0.6rem;color:#a0896e;letter-spacing:0.1em;text-transform:uppercase;">Inspektorat IV — Kementerian Agama RI</span>
+                </div>
+                <div class="gold-header">PELAKSANAAN EVALUASI TAHAP III</div>
+            </div>
+            <div class="reveal" style="margin-bottom:0.6rem;">
+                <div class="tahap3-item">
+                    <div class="tahap3-icon">🔧</div>
+                    <div>
+                        <div class="tahap3-label">Komponen Pengungkit</div>
+                        <div class="tahap3-desc">Pemenuhan Data Dukung &amp; Implementasi Budaya</div>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal" style="margin-bottom:0.6rem;">
+                <div class="tahap3-item">
+                    <div class="tahap3-icon">🏢</div>
+                    <div>
+                        <div class="tahap3-label">Observasi Sarpras Layanan</div>
+                        <div class="tahap3-desc">Standarisasi Fasilitas &amp; Aksesibilitas</div>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal" style="margin-bottom:0.6rem;">
+                <div class="tahap3-item">
+                    <div class="tahap3-icon">🎙️</div>
+                    <div>
+                        <div class="tahap3-label">Uji Petik Wawancara</div>
+                        <div class="tahap3-desc">Integritas &amp; Hospitality dari Pengguna</div>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal">
+                <div class="tahap3-item">
+                    <div class="tahap3-icon">💡</div>
+                    <div>
+                        <div class="tahap3-label">Verifikasi Inovasi Unggulan</div>
+                        <div class="tahap3-desc">Signifikansi &amp; Demo Keberlanjutan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SLIDE 14 - PENUTUP / TERIMA KASIH
+    ═══════════════════════════════════════════════════════ -->
+    <div class="slide slide-14 title-slide-bg" data-slide="14">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:600px;height:600px;top:-150px;right:-100px;background:#C9A84C;opacity:0.12;"></div>
+            <div class="blob" style="width:400px;height:400px;bottom:-100px;left:-80px;background:#8B6914;opacity:0.15;"></div>
+            <div class="blob" style="width:200px;height:200px;top:20%;left:10%;background:#E8D5A3;opacity:0.07;"></div>
+        </div>
+        <canvas class="particle-canvas" style="position:absolute;inset:0;z-index:1;"></canvas>
+        <div class="corner-tl"></div><div class="corner-tr"></div>
+        <div class="corner-bl"></div><div class="corner-br"></div>
+        <div class="content" style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;">
+            <div>
+                <div class="reveal" style="margin-bottom:1.2rem;">
+                    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,6rem);font-weight:900;background:linear-gradient(135deg,#C9A84C,#E8D5A3,#C9A84C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:0.9;margin-bottom:0.3rem;">Terima<br><span style="font-size:1.2em;">KASIH</span></h1>
+                </div>
+                <div class="gold-divider reveal" style="max-width:300px;margin:0.8rem 0;"></div>
+                <p class="reveal" style="font-size:clamp(0.85rem,1.4vw,1.1rem);color:#d4b896;font-weight:500;line-height:1.6;">Selanjutnya Selamat Bekerja dan Bekerja Sama</p>
+                <p class="reveal" style="font-size:clamp(0.7rem,1.1vw,0.85rem);color:#a0896e;margin-top:0.5rem;">Bandar Lampung, 11 Mei 2026</p>
+            </div>
+            <div style="text-align:center;">
+                <div class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:1.5rem;">
+                    <div style="width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#1a1500,#3a2e00);border:3px solid #C9A84C;display:flex;align-items:center;justify-content:center;font-size:3rem;animation:float 3s ease-in-out infinite;">🕌</div>
+                    <div style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);border-radius:12px;padding:1rem 1.5rem;">
+                        <div style="font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:#a0896e;margin-bottom:0.3rem;">Pusaka — Kemenag Super Apps</div>
+                        <div style="font-size:0.8rem;color:#C9A84C;font-weight:600;">Inspektorat Jenderal</div>
+                        <div style="font-size:0.75rem;color:#d4b896;">Kementerian Agama RI</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-controls">
+    <button class="nav-btn" onclick="changeSlide(-1)">&#8249;</button>
+    <div class="slide-dots" id="dots"></div>
+    <button class="nav-btn" onclick="changeSlide(1)">&#8250;</button>
+    <span class="slide-counter" id="counter">1 / 14</span>
+</div>
+
+<script>
+    let current = 1;
+    const total = document.querySelectorAll('.slide').length;
+    const dotsContainer = document.getElementById('dots');
+    const counter = document.getElementById('counter');
+    for (let i = 1; i <= total; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (i === 1 ? ' active' : '');
+        dot.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(dot);
+    }
+    function goToSlide(n) {
+        const prev = document.querySelector('.slide.active');
+        const next = document.querySelector(`.slide[data-slide="${n}"]`);
+        if (prev) prev.classList.remove('active');
+        if (next) { next.classList.add('active'); animateSlide(next); }
+        current = n; updateNav();
+    }
+    function changeSlide(dir) { let next = current + dir; if (next < 1) next = total; if (next > total) next = 1; goToSlide(next); }
+    function updateNav() {
+        document.querySelectorAll('.dot').forEach((d, i) => { d.classList.toggle('active', i + 1 === current); });
+        counter.textContent = current + ' / ' + total;
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); changeSlide(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); changeSlide(-1); } });
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+    document.addEventListener('touchend', (e) => { const diff = touchStartX - e.changedTouches[0].clientX; if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1); });
+
+    function animateSlide(slide) {
+        slide.querySelectorAll('.reveal').forEach((el, i) => {
+            el.style.transition = 'none';
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.offsetHeight;
+            const delay = i * 0.08;
+            el.style.transition = `opacity 0.4s ease ${delay}s, transform 0.4s ease ${delay}s`;
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0px)';
+        });
+    }
+
+    document.addEventListener('mousemove', (e) => {
+        const spotlight = document.querySelector('.mouse-spotlight');
+        if (spotlight) {
+            spotlight.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(201,168,76,0.05), transparent 40%)`;
+        }
+    });
+
+    window.initParticles = function(canvas, options) {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
+        const interactive = options.interactive !== false;
+        const count = options.count || (interactive ? 40 : 15);
+        let mx = -1000, my = -1000;
+        const particles = Array.from({ length: count }, () => ({
+            x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+            size: Math.random() * 2 + 0.5, alpha: Math.random() * 0.3 + 0.05
+        }));
+        if (interactive) {
+            canvas.addEventListener('mousemove', (e) => { const rect = canvas.getBoundingClientRect(); mx = e.clientX - rect.left; my = e.clientY - rect.top; });
+            canvas.addEventListener('mouseleave', () => { mx = -1000; my = -1000; });
+        }
+        (function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                if (interactive) { const dx = p.x - mx, dy = p.y - my, dist = Math.sqrt(dx * dx + dy * dy); if (dist < 100) { const force = (100 - dist) / 100 * 2; p.vx += (dx / dist) * force * 0.08; p.vy += (dy / dist) * force * 0.08; } }
+                p.vx *= 0.98; p.vy *= 0.98; p.x += p.vx; p.y += p.vy;
+                if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
+                if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(201,168,76,${p.alpha})`; ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        })();
+    };
+    document.querySelectorAll('.particle-canvas').forEach(c => window.initParticles(c, { interactive: true, count: 40 }));
+    document.querySelectorAll('.particle-canvas-ambient').forEach(c => window.initParticles(c, { interactive: false, count: 15 }));
+
+    try { animateSlide(document.querySelector('.slide.active')); } catch(e) { console.warn(e); }
+</script>
+</body>
+</html>
